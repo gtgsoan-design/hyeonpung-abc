@@ -1,0 +1,2 @@
+Based on ai4bharat/indicconformer_stt_ne_hybrid_ctc_rnnt_large (AI4Bharat, MIT License), via the ONNX export OpenVoiceOS-Model-Exports/ai4bharat-indicconformer-ne-onnx.
+Changes: ConvInteger weights stored as uint8 for browser support; weights split into parts.
