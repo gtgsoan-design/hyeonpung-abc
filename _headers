@@ -1,0 +1,11 @@
+# 번역 엔진의 다중 스레드에 필요한 격리 설정. 트레킹 안내(/guide/)는 외부 지도·글꼴을 써야 하므로 제외한다.
+/
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+/index.html
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+/engine-worker.js
+  Cross-Origin-Embedder-Policy: require-corp
+/lib/*
+  Cross-Origin-Embedder-Policy: require-corp
