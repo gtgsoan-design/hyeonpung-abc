@@ -329,15 +329,15 @@
   #hdday { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 7px 14px 7px 12px; border-radius: 99px; font-size: 13px; font-weight: 700;
     background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   #hdday::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(245,196,81,.25); }
-  .hbtns { margin-top: auto; display: grid; gap: 12px; }
-  .hbtn { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 84px; padding: 14px 18px; border-radius: 22px; text-align: left; text-decoration: none;
+  .hbtns { margin-top: auto; display: grid; gap: 10px; }
+  .hbtn { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 72px; padding: 9px 18px; border-radius: 22px; text-align: left; text-decoration: none;
     font: inherit; color: inherit; cursor: pointer; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.12);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(0,0,0,.25); transition: transform .15s ease, filter .15s; }
   .hbtn:active { transform: scale(.98); }
   .hbtn .ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; flex: none; background: rgba(255,255,255,.16); }
   .hbtn .ic svg { width: 28px; height: 28px; }
   .hbtn b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
-  .hbtn small { display: block; font-size: 13px; margin-top: 3px; color: rgba(255,255,255,.75); font-weight: 500; }
+  .hbtn small { display: block; word-break: keep-all; font-size: 13px; margin-top: 3px; color: rgba(255,255,255,.75); font-weight: 500; }
   .hbtn .go { margin-left: auto; font-size: 22px; opacity: .8; }
   .hbtn.main { background: linear-gradient(135deg, #F7CF63, #F0B53A); color: #142c40; border-color: rgba(255,255,255,.4); box-shadow: 0 12px 32px rgba(240,181,58,.35); }
   .hbtn.main .ic { background: rgba(20,44,64,.12); } .hbtn.main small { color: rgba(20,44,64,.75); }
@@ -348,9 +348,51 @@
   .hin > * { animation: hup .8s cubic-bezier(.2,.7,.2,1) both; }
   .hcopy { animation-delay: .1s; } .hbtns { animation-delay: .3s; } .hsos { animation-delay: .45s; }
   @keyframes hup { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-  @media (max-height: 640px) { .hcopy { margin-top: 3vh; } .hcopy p { display: none; } .hbtn { min-height: 72px; } }
+  @media (max-height: 640px) { .hcopy { margin-top: 3vh; } .hcopy p { display: none; } .hbtn { min-height: 60px; padding-block: 6px; } .hbtn .ic { width: 44px; height: 44px; } .hbtns { gap: 8px; } }
+  @media (max-height: 600px) { .hwrap { overflow-y: auto; padding-top: calc(env(safe-area-inset-top) + 12px); padding-bottom: calc(env(safe-area-inset-bottom) + 10px); } .hcopy { margin-top: 2vh; } .hcopy .eb { display: none; } .hcopy h2 { margin-top: 0; font-size: 30px; } #hdday { margin-top: 10px; } .hbtn { min-height: 54px; } .hsos { margin-top: 10px; } }
+  @media (max-height: 480px) and (orientation: landscape) { .hwrap { max-width: 860px; } .hcopy h2 br { display: none; } .hbtns { grid-template-columns: repeat(3, 1fr); } .hbtn { padding-inline: 12px; gap: 10px; } .hbtn small, .hbtn .go { display: none; } .hbtn b { font-size: 17px; } }
   @media (prefers-reduced-motion: reduce) { #home.ready #homebg { animation: none; } .hin > * { animation: none; } }
   .brand { cursor: pointer; }
+  /* ---------- 환승안내 ---------- */
+  #transit { position: fixed; inset: 0; z-index: 9; background: var(--ivory); display: none; flex-direction: column; word-break: keep-all; overflow-wrap: anywhere; }
+  #transit.on { display: flex; }
+  #transit h2, #transit h3, #transit h4, #transit p, #transit ol, #transit ul, #transit dl, #transit dd { margin: 0; padding: 0; } #transit ol, #transit ul { list-style: none; }
+  .tbar { flex: none; display: flex; align-items: center; gap: 6px; background: var(--navy); color: #fff; padding: calc(env(safe-area-inset-top) + 10px) 14px 8px 6px; }
+  .tbar > div { flex: 1; min-width: 0; } #transit .tbar h2 { color: #fff; font-size: 19px; font-weight: 800; line-height: 1.2; } .tbar small { font-size: 12.5px; color: rgba(255,255,255,.75); }
+  #t-back { width: 44px; height: 44px; border: 0; background: none; color: #fff; display: grid; place-items: center; }
+  #t-home { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 15px; border: 0; border-radius: 99px; background: #F2B93B; color: #102438; font-size: 15px; font-weight: 800; }
+  #t-tabs { flex: none; display: flex; background: var(--navy); padding: 0 10px; }
+  #t-tabs button { flex: 1; min-height: 48px; border: 0; background: none; color: rgba(255,255,255,.72); font-size: 16px; font-weight: 700; border-bottom: 3px solid transparent; }
+  #t-tabs button.on { color: #fff; border-color: var(--gold); }
+  .tbody { flex: 1; overflow-y: auto; overscroll-behavior: contain; } .tin { max-width: var(--w); margin: 0 auto; padding: 16px 16px calc(env(safe-area-inset-bottom) + 32px); }
+  .tkey { background: var(--terra-soft); border: 1.5px solid var(--terra); border-radius: var(--r-lg); padding: 14px 16px; }
+  .tkey > b { color: #A33F26; font-size: 14px; font-weight: 800; } .tkey p { font-size: 16px; margin-top: 2px !important; } .tkey strong { color: #A33F26; }
+  .tkey ol { counter-reset: k; margin-top: 10px !important; display: grid; gap: 6px; } .tkey li { counter-increment: k; display: flex; gap: 9px; font-weight: 700; }
+  .tkey li::before { content: counter(k); flex: none; width: 24px; height: 24px; border-radius: 50%; background: #A33F26; color: #fff; font-size: 13px; display: grid; place-items: center; }
+  .tcap { font-size: 13.5px; color: var(--sub-2); margin: 12px 2px !important; }
+  .tleg { background: var(--card); border-radius: var(--r-lg); box-shadow: var(--sh-1); overflow: hidden; margin-bottom: 14px; }
+  .tleg h3 { padding: 14px 16px 10px !important; font-size: 18px; font-weight: 800; color: var(--navy); } .tleg h3 span { background: var(--navy); color: #fff; font-size: 13px; padding: 3px 9px; border-radius: 99px; margin-right: 8px; vertical-align: 2px; }
+  .tleg h3 small { display: block; font-size: 13.5px; font-weight: 600; color: var(--sub-2); margin-top: 4px; }
+  .tfl { padding: 10px 16px 14px; } .tno { display: flex; align-items: center; gap: 8px; } .tno b { background: var(--gold-soft); color: var(--navy-ink); padding: 2px 9px; border-radius: 8px; font-size: 15px; font-weight: 800; } .tno span { font-size: 13.5px; color: var(--sub-2); }
+  .trow { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-top: 8px; }
+  .tpt b { display: block; font-size: 27px; font-weight: 800; line-height: 1.15; color: var(--navy); font-variant-numeric: tabular-nums; } .tpt span { display: block; font-size: 15px; font-weight: 700; } .tpt em { font-style: normal; font-size: 13.5px; color: var(--sub-2); } .tpt.r { text-align: right; }
+  .tmid { text-align: center; color: var(--terra); } .tmid svg { width: 22px; height: 22px; transform: rotate(90deg); display: block; margin: 0 auto 2px; } .tmid small { font-size: 12.5px; color: var(--sub-2); white-space: nowrap; }
+  #transit .tn li, #transit .tw li { position: relative; padding-left: 14px; font-size: 14.5px; line-height: 1.5; margin-top: 4px; color: #47555F; } #transit .tn, #transit .tw { margin-top: 8px; } #transit .tn li::before, #transit .tw li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  #transit .tw { background: var(--terra-soft); border-radius: 12px; padding: 7px 12px 10px; } #transit .tw li { color: #8C321C; font-weight: 700; }
+  .tlay { margin: 0 12px; padding: 11px 14px; border-radius: 14px; background: var(--ok-soft); } .tlay > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; } .tlay div span { font-size: 13.5px; font-weight: 600; } .tlay div b { font-size: 18px; font-weight: 800; color: #1E6B45; } .tlay em { font-style: normal; font-size: 13.5px; font-weight: 800; color: #1E6B45; }
+  .tlay.tight { background: var(--terra-soft); } .tlay.tight div b, .tlay.tight em { color: #A33F26; }
+  #transit .th { font-size: 17px; font-weight: 800; color: var(--navy); margin: 22px 2px 8px; }
+  .tdl, .tchk { background: var(--card); border-radius: var(--r-lg); box-shadow: var(--sh-1); overflow: hidden; } .tdl > div { padding: 12px 16px; border-top: 1px solid var(--line); } .tdl > div:first-child { border-top: 0; } .tdl dt { font-size: 13.5px; font-weight: 800; color: #8A5A00; } .tdl dd { font-size: 15.5px; }
+  .tseg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .tseg button { min-height: 58px; border: 1.5px solid var(--line); background: #fff; color: var(--navy); border-radius: var(--r-md); } .tseg b { display: block; font-size: 16px; } .tseg small { font-size: 12.5px; color: var(--sub-2); } .tseg .on { background: var(--navy); border-color: var(--navy); color: #fff; } .tseg .on small { color: rgba(255,255,255,.8); }
+  #transit .tno-go { margin: 12px 0 16px; background: var(--terra-soft); color: #8C321C; border-radius: var(--r-md); padding: 11px 14px; font-size: 14.5px; font-weight: 600; } .tno-go b { display: block; color: var(--ink); }
+  .tsteps > li { display: flex; gap: 12px; position: relative; padding-bottom: 14px; } .tsteps > li:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: #D5D9DB; }
+  .tsteps > li > i { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: #fff; font-style: normal; font-weight: 800; display: grid; place-items: center; position: relative; } .tsteps .hot > i { background: var(--gold); color: var(--navy-ink); }
+  .tsteps > li > div { flex: 1; min-width: 0; background: var(--card); border-radius: var(--r-lg); box-shadow: var(--sh-1); padding: 12px 15px 14px; }
+  #transit h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 15px; font-weight: 800; color: var(--navy); } #transit h4 span { color: #A33F26; } .tsteps > li > div > p { font-size: 16.5px; font-weight: 600; margin-top: 4px !important; }
+  .tsign { display: flex; align-items: center; gap: 12px; background: #1B1B1B; color: #FFD23C; border-radius: 12px; padding: 11px 14px; margin-top: 10px; font-weight: 800; font-size: 16px; line-height: 1.25; } .tsign svg { width: 30px; height: 30px; flex: none; } .tsign b { display: block; font-size: 23px; letter-spacing: .1em; }
+  .tlate { margin-top: 12px; background: var(--gold-soft); border-radius: 14px; padding: 12px 14px; } .tlate p { font-size: 14.5px; } .tlate q { display: block; font-size: 17px; font-weight: 800; color: var(--navy); margin: 8px 0 10px; } .tlate .btn { width: 100%; }
+  .tprog { background: var(--card); border-radius: var(--r-lg); box-shadow: var(--sh-1); padding: 10px 16px 16px; } .tprog > div { display: flex; align-items: center; justify-content: space-between; min-height: 44px; } .tprog b { font-size: 17px; color: var(--navy); } #t-reset { border: 0; background: none; color: var(--sub-2); font-size: 14px; min-height: 44px; text-decoration: underline; } .tprog > span { display: block; height: 8px; border-radius: 9px; background: var(--line); overflow: hidden; } #t-bar { display: block; height: 100%; width: 0; background: var(--ok); transition: width .25s; }
+  .tchk label { display: flex; gap: 13px; align-items: flex-start; padding: 13px 16px; border-top: 1px solid var(--line); cursor: pointer; } .tchk label:first-child { border-top: 0; } .tchk input { flex: none; width: 26px; height: 26px; margin: 1px 0 0; accent-color: var(--ok); } .tchk b { display: block; font-size: 16px; } .tchk small { display: block; font-size: 14.5px; line-height: 1.45; color: var(--sub-2); } .tchk input:checked + span { opacity: .55; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -369,15 +411,26 @@
     <div class="hbtns">
       <button class="hbtn main" id="h-talk" type="button">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9M8.5 3v2c0 4-2.2 7-5 8.5"/><path d="M6 9c1 2.3 3 4 5.5 5"/><path d="m13 21 4-9 4 9M14.5 18h5"/></svg></span>
-        <span><b>네팔어 번역·회화</b><small>회화집 · 번역 · 대답 카드 · 숫자</small></span><span class="go" aria-hidden="true">›</span>
+        <span><b>네팔어번역</b><small>회화집 · 번역 · 대답 카드 · 숫자</small></span><span class="go" aria-hidden="true">›</span>
       </button>
       <a class="hbtn" id="h-guide" href="guide/">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-6 2.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5Z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span>
-        <span><b>트레킹 안내</b><small>일정 · 지도 · 고도 · 준비물</small></span><span class="go" aria-hidden="true">›</span>
+        <span><b>트레킹안내</b><small>일정 · 지도 · 고도 · 준비물</small></span><span class="go" aria-hidden="true">›</span>
       </a>
+      <button class="hbtn" id="h-transit" type="button">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 15.5v-2l-7.5-4.7V4.2a1.5 1.5 0 0 0-3 0v4.6L3 13.5v2l7.5-2.3v4.9l-2 1.5V21l3.5-1 3.5 1v-1.4l-2-1.5v-4.9Z"/></svg></span>
+        <span><b>환승안내</b><small>항공편 · 광저우 환승 · 체크리스트</small></span><span class="go" aria-hidden="true">›</span>
+      </button>
     </div>
     <div class="hsos"><span>SOS</span><a href="tel:100">경찰 <b>100</b></a><a href="tel:102">구급 <b>102</b></a><a href="tel:1144">관광경찰 <b>1144</b></a></div>
   </div>
+</section>
+<section id="transit" aria-label="환승안내">
+  <div class="tbar"><button type="button" id="t-back" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div><h2>환승안내</h2><small>인천 → 광저우 → 카트만두</small></div>
+    <button type="button" id="t-home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>현풍ABC</button></div>
+  <div id="t-tabs" role="tablist"><button type="button" role="tab" data-t="t-plan" class="on" aria-selected="true">일정표</button><button type="button" role="tab" data-t="t-route" aria-selected="false">경유 동선</button><button type="button" role="tab" data-t="t-check" aria-selected="false">체크리스트</button></div>
+  <div class="tbody"><div class="tin"><div id="t-plan"></div><div id="t-route" hidden></div><div id="t-check" hidden></div></div></div>
 </section>
 <header>
   <div class="bar">
