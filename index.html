@@ -341,18 +341,14 @@
   .hbtn .go { margin-left: auto; font-size: 22px; opacity: .8; }
   .hbtn.main { background: linear-gradient(135deg, #F7CF63, #F0B53A); color: #142c40; border-color: rgba(255,255,255,.4); box-shadow: 0 12px 32px rgba(240,181,58,.35); }
   .hbtn.main .ic { background: rgba(20,44,64,.12); } .hbtn.main small { color: rgba(20,44,64,.75); }
-  .hsos { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 64%; font-size: 12px; }
-  .hsos span { color: var(--gold); font-weight: 800; letter-spacing: .12em; margin-right: 2px; }
-  .hsos a { color: #fff; text-decoration: none; background: rgba(255,255,255,.12); border-radius: 99px; padding: 6px 10px; font-weight: 600; }
-  .hsos a b { color: var(--gold); }
   .hin > * { animation: hup .8s cubic-bezier(.2,.7,.2,1) both; }
   @media (min-height: 481px) { .hbtns { grid-template-columns: 1fr 1fr; } .hbtn { display: grid; grid-template-columns: auto 1fr; align-content: center; gap: 7px 10px; min-height: 88px; padding: 11px 13px; } .hbtn > span:nth-child(2) { display: contents; } .hbtn .go { display: none; }
     .hbtn .ic { width: 38px; height: 38px; border-radius: 12px; } .hbtn .ic svg { width: 23px; height: 23px; } .hbtn b { font-size: 18px; align-self: center; white-space: nowrap; } .hbtn small { grid-column: 1 / -1; margin: 0; font-size: 12.5px; white-space: nowrap; } }
   @media (min-height: 481px) and (max-width: 350px) { .hbtn { gap: 6px 7px; padding-inline: 10px; } .hbtn .ic { width: 30px; height: 30px; border-radius: 10px; } .hbtn .ic svg { width: 19px; height: 19px; } .hbtn b { font-size: 15.5px; } .hbtn small { font-size: 11.5px; } }
-  .hcopy { animation-delay: .1s; } .hbtns { animation-delay: .3s; } .hsos { animation-delay: .45s; }
+  .hcopy { animation-delay: .1s; } .hbtns { animation-delay: .3s; }
   @keyframes hup { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   @media (max-height: 640px) { .hcopy { margin-top: 3vh; } .hcopy p { display: none; } .hbtn { min-height: 80px; } .hbtns { gap: 8px; } }
-  @media (max-height: 600px) { .hwrap { overflow-y: auto; padding-top: calc(env(safe-area-inset-top) + 12px); padding-bottom: calc(env(safe-area-inset-bottom) + 10px); } .hcopy { margin-top: 2vh; } .hcopy .eb { display: none; } .hcopy h2 { margin-top: 0; font-size: 30px; } #hdday { margin-top: 10px; } .hbtn { min-height: 54px; } .hsos { margin-top: 10px; } }
+  @media (max-height: 600px) { .hwrap { overflow-y: auto; padding-top: calc(env(safe-area-inset-top) + 12px); padding-bottom: calc(env(safe-area-inset-bottom) + 10px); } .hcopy { margin-top: 2vh; } .hcopy .eb { display: none; } .hcopy h2 { margin-top: 0; font-size: 30px; } #hdday { margin-top: 10px; } .hbtn { min-height: 54px; } }
   @media (max-height: 480px) and (orientation: landscape) { .hwrap { max-width: 860px; } .hcopy h2 br { display: none; } .hbtns { grid-template-columns: repeat(4, 1fr); } .hbtn { padding-inline: 12px; gap: 10px; } .hbtn small, .hbtn .go { display: none; } .hbtn b { font-size: 17px; } }
   @media (prefers-reduced-motion: reduce) { #home.ready #homebg { animation: none; } .hin > * { animation: none; } }
   .brand { cursor: pointer; }
@@ -433,7 +429,6 @@
         <span><b>카트만두</b><small>명소 · 맛집 · 선물</small></span><span class="go" aria-hidden="true">›</span>
       </button>
     </div>
-    <div class="hsos"><span>SOS</span><a href="tel:100">경찰 <b>100</b></a><a href="tel:102">구급 <b>102</b></a><a href="tel:1144">관광경찰 <b>1144</b></a></div>
   </div>
 </section>
 <section id="transit" aria-label="환승안내">

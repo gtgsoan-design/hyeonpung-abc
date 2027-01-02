@@ -1,6 +1,6 @@
 // 앱 화면, 번역·글자 인식 엔진, 트레킹 안내 웹앱(/guide/)을 휴대폰에 저장해 오프라인에서도 열리게 한다.
 // (번역·음성 모델은 Transformers.js가 'transformers-cache'에 따로 저장한다)
-const CACHE = 'hyeonpung-v16';
+const CACHE = 'hyeonpung-v17';
 const RUNTIME = 'hyeonpung-runtime';   // 지도 타일·글꼴·날씨처럼 볼 때마다 저장하는 것
 const SHELL = [
   './', 'index.html', 'app.js', 'models.js', 'home.js', 'transit.js', 'ktm.js', 'home-pano.json', 'phrases.js', 'engine-worker.js', 'manifest.webmanifest',
