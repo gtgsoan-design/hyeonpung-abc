@@ -1,5 +1,6 @@
 import { STORE, MT_BASE, MT_FILES, MT_MB, WH_BASE, WH_FILES, WH_MB, NE_BASE, NE_FILES, NE_MB, OLD_PREFIX } from './models.js';
 import { initTransit } from './transit.js';
+import { initKtm } from './ktm.js';
 import { CATEGORIES, ANSWERS, NUMBERS, TRIP_CARD, FX } from './phrases.js';
 
 const $ = (s) => document.querySelector(s);
@@ -687,6 +688,7 @@ function applyState(st) {
   cur = { tab: st.tab || 'phrases', mode: st.mode || 'text', show: !!st.show };
   $('#home').classList.toggle('on', cur.tab === 'home');
   $('#transit').classList.toggle('on', cur.tab === 'transit');
+  $('#ktm').classList.toggle('on', cur.tab === 'ktm');
   document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('on', x.dataset.v === cur.tab));
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'v-' + cur.tab));
   document.querySelectorAll('#modes button').forEach((x) => x.classList.toggle('on', x.dataset.m === cur.mode));
@@ -713,9 +715,9 @@ addEventListener('popstate', (e) => {
 // 첫 화면(히말라야) 버튼과, 머리글 로고를 누르면 첫 화면으로
 $('#h-talk').onclick = () => go({ tab: 'phrases' });
 $('#h-transit').onclick = () => go({ tab: 'transit' });
-$('#t-back').onclick = () => history.back();
-$('#t-home').onclick = () => history.back(); // 환승안내는 첫 화면에서만 들어오므로 되돌아가면 첫 화면
-initTransit({ show, toast });
+$('#h-ktm').onclick = () => go({ tab: 'ktm' });
+['#t-back', '#t-home', '#k-back', '#k-home'].forEach((b) => { $(b).onclick = () => history.back(); }); // 두 화면은 첫 화면에서만 들어오므로 되돌아가면 첫 화면
+initTransit({ show, toast }); initKtm({ toast });
 document.querySelector('header .brand').onclick = () => go({ tab: 'home' });
 window.initHome?.();
 dropOldModel(); checkModel(); // 앱을 열 때 오프라인 모델 저장 상태를 바로 확인
